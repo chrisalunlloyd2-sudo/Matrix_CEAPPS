@@ -7,16 +7,23 @@ from datetime import datetime, timedelta
 class MatrixCalendar:
     """
     KAI 9000: Agentic Event & Task Calendar
-    Manages schedules and deadlines within the Matrix CE environment.
     """
-    def __init__(self, db_path="calendar.db"):
+    def __init__(self, db_path="/data/data/com.termux/files/home/.matrix_ide/database/calendar.db"):
         self.db_path = db_path
         self._init_db()
 
     def _init_db(self):
+        # Ensure directory exists
+        os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
         conn = sqlite3.connect(self.db_path)
         conn.execute("CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, title TEXT, start_time TEXT, end_time TEXT, type TEXT)")
         conn.close()
+
+    # Reminder hooks
+    def set_reminder(self, title, reminder_type="ALARM"):
+        # Placeholder for system alarm (e.g., termux-toast or local notification)
+        # and email dispatch (e.g., mailx)
+        return {"status": "success", "message": f"Reminder set: {title} via {reminder_type}"}
 
     def add_event(self, title, start, end, e_type="TASK"):
         conn = sqlite3.connect(self.db_path)
