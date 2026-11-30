@@ -9,6 +9,10 @@ class MatrixCalendar:
     KAI 9000: Agentic Event & Task Calendar
     """
     def __init__(self, db_path="/data/data/com.termux/files/home/.matrix_ide/database/calendar.db"):
+        """Init.
+
+        Args: db_path.
+        """
         self.db_path = db_path
         self._init_db()
 
@@ -23,9 +27,17 @@ class MatrixCalendar:
     def set_reminder(self, title, reminder_type="ALARM"):
         # Placeholder for system alarm (e.g., termux-toast or local notification)
         # and email dispatch (e.g., mailx)
+        """Set reminder.
+
+        Args: title, reminder_type.
+        """
         return {"status": "success", "message": f"Reminder set: {title} via {reminder_type}"}
 
     def add_event(self, title, start, end, e_type="TASK"):
+        """Add event.
+
+        Args: title, start, end, e_type.
+        """
         conn = sqlite3.connect(self.db_path)
         conn.execute("INSERT INTO events (title, start_time, end_time, type) VALUES (?, ?, ?, ?)", (title, start, end, e_type))
         conn.commit()
@@ -33,6 +45,7 @@ class MatrixCalendar:
         return {"status": "success", "event": title}
 
     def list_today(self):
+        """List today (function)."""
         today = datetime.now().strftime("%Y-%m-%d")
         conn = sqlite3.connect(self.db_path)
         c = conn.cursor()
