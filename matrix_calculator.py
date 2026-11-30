@@ -7,9 +7,17 @@ class MatrixCalculator:
     KAI 9000: Scientific Calculator with Formula Lookup
     """
     def __init__(self, formula_db="/data/data/com.termux/files/home/.matrix_ide/database/formulas.json"):
+        """Init.
+
+        Args: formula_db.
+        """
         self.formula_db = formula_db
 
     def calculate(self, expression):
+        """Calculate.
+
+        Args: expression.
+        """
         try:
             # Enhanced environment for BEDMAS/scientific support
             safe_dict = {
@@ -23,6 +31,10 @@ class MatrixCalculator:
             return {"status": "error", "message": str(e)}
 
     def add_formula(self, name, formula):
+        """Add formula.
+
+        Args: name, formula.
+        """
         if os.path.exists(self.formula_db):
             with open(self.formula_db, 'r') as f:
                 data = json.load(f)
@@ -37,6 +49,10 @@ class MatrixCalculator:
     def extract_formulas_from_text(self, text):
         # Very simple regex to find potential formulas in text
         # Assumes format: name = formula
+        """Extract formulas from text.
+
+        Args: text.
+        """
         import re
         matches = re.findall(r'(\w+)\s*=\s*([^;]+)', text)
         for name, formula in matches:
