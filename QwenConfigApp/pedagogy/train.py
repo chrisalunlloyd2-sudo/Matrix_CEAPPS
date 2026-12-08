@@ -7,6 +7,7 @@ import json
 CHATS_DIR = os.path.expanduser("~/.qwen/projects/-data-data-com-termux-files-home/chats")
 
 def harvest_patterns():
+    """Harvest patterns (function)."""
     print("[PEDAGOGY] INITIALIZING SKILL HARVESTING...")
 
     if not os.path.exists(CHATS_DIR):
